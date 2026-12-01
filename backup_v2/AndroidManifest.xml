@@ -1,0 +1,67 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===================== Permissions ===================== -->
+    <!-- SmsManager.sendTextMessage / sendMultipartTextMessage.
+         NOTE: SEND_SMS is a Google Play "restricted permission". See BUILD_AND_RELEASE.md. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- SubscriptionManager.getActiveSubscriptionInfoList() → SIM 1 / SIM 2 discovery. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Optional HTTP SMS-gateway mode. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Telephony is optional so the app still installs on Wi-Fi tablets
+         (WhatsApp + Gateway modes keep working; SIM mode reports NO_TELEPHONY). -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application
+        android:label="VaniBlast Pro"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        tools:targetApi="34">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Don't delete: used by the Flutter tool to generate GeneratedPluginRegistrant. -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- ===================== Package visibility (Android 11+ / API 30+) =====================
+         Without these, url_launcher.canLaunchUrl("whatsapp://…") returns false even when
+         WhatsApp is installed. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" /> <!-- WhatsApp Business -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="whatsapp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- Used by the Flutter engine's ProcessTextPlugin. -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+</manifest>
