@@ -12,6 +12,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - backup_v1/**
+    - backup_v2/**
     - alt/**
     - build/**
 
