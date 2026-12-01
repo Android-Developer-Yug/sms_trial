@@ -55,6 +55,9 @@ class SmsService {
   Stream<DeliveryEvent> get deliveryReports => _deliveries.stream;
 
   bool get isAndroid => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  /// True everywhere except Android (iOS and web): the user confirms each message in Messages.
+  bool get isAssisted => !isAndroid;
+
   bool get isIOS => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
   Future<dynamic> _onNativeCall(MethodCall call) async {
@@ -147,7 +150,9 @@ class SmsService {
     // iOS expects "sms:<number>&body=<text>" (note '&', unlike Android's '?').
     final uri = Uri.parse('sms:$phone&body=${Uri.encodeComponent(body)}');
     try {
-      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+      // On the web '_self' navigates the current tab to sms:, which opens Messages on iOS
+      // and keeps this page alive (a new tab would be blocked by Safari).
+      return await launchUrl(uri, mode: LaunchMode.externalApplication, webOnlyWindowName: '_self');
     } on PlatformException {
       return false;
     }

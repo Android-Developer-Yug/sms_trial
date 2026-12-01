@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import '../models/sim_info.dart';
@@ -130,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() => _loading = true);
     try {
       Uint8List? bytes = picked.bytes;
-      if (bytes == null && picked.path != null) bytes = await File(picked.path!).readAsBytes();
+      if (bytes == null && !kIsWeb && picked.path != null) bytes = await File(picked.path!).readAsBytes();
       if (bytes == null) throw FileParseException('The file could not be read. Try copying it to local storage first.');
 
       final parsed = await _parser.parse(fileName: picked.name, bytes: bytes);
@@ -364,7 +365,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                if (_sms.isIOS) const _IosBanner(),
+                if (_sms.isAssisted) const _IosBanner(),
                 _section(1, 'Import contacts', _buildImport()),
                 if (_file != null) _section(2, _file!.isTabular ? 'Map columns' : 'Review numbers', _buildMapping()),
                 _section(3, 'Compose message', _buildComposer()),

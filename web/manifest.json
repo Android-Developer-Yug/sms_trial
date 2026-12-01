@@ -1,12 +1,12 @@
 {
-    "name": "sms_trial",
-    "short_name": "sms_trial",
+    "name": "Bulk SMS Sender",
+    "short_name": "Bulk SMS",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "Bulk SMS sender",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {
